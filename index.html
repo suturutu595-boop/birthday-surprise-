@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Setu Rani! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 90%;
+            width: 460px;
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 2.3rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .birthday-date {
+            font-size: 1.2rem;
+            color: #ff6b81;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ঘড়ির স্টাইল */
+        .clock {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2f3542;
+            margin: 20px 0;
+            letter-spacing: 2px;
+            background: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #57606f;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #ff4757;
+            font-weight: bold;
+        }
+
+        .wish-text {
+            font-style: italic;
+            margin-top: 10px;
+            color: #2f3542;
+        }
+
+        /* বেলুন অ্যানিমেশন */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 30px;
+            height: 40px;
+            background: #ff4757;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp 8s infinite ease-in;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ব্যাকগ্রাউন্ড বেলুন -->
+    <div class="balloon" style="left: 10%; background: #ff4757; animation-delay: 0s;"></div>
+    <div class="balloon" style="left: 30%; background: #2ed573; animation-delay: 2s; width: 40px; height: 50px;"></div>
+    <div class="balloon" style="left: 55%; background: #1e90ff; animation-delay: 4s;"></div>
+    <div class="balloon" style="left: 80%; background: #ffa502; animation-delay: 1s; width: 35px; height: 45px;"></div>
+    <div class="balloon" style="left: 90%; background: #9b59b6; animation-delay: 5s;"></div>
+
+    <div class="container">
+        <h1>Happy Birthday,<br><span class="highlight">Setu Rani</span>! 🎂</h1>
+        <div class="birthday-date">✨ 10 June ✨</div>
+        
+        <p>সময় বয়ে যায়, কিন্তু আমাদের বন্ধুত্ব সবসময় একই রকম থাকে।</p>
+        
+        <!-- লাইভ ঘড়ি -->
+        <div class="clock" id="liveClock">00:00:00 PM</div>
+        
+        <!-- পরিমার্জিত উইশ মেসেজ -->
+        <p>আজকের এই বিশেষ দিনে তোর জন্য অনেক অনেক দোয়া রইলো। তুই আমার লাইফের অন্যতম সেরা <span class="highlight">Best Friend</span>। ❤️</p>
+        <br>
+        <p class="highlight">happy birthday..!!</p>
+        <p class="wish-text">"আশা করি, পূর্বের বছর যেইভাবে কাটছে আগামী দিনগুলাও যেন একইভাবে কাটে তোর জীবনের প্রতিটা মুহূর্ত আনন্দময় হোক..!!"</p>
+    </div>
+
+    <script>
+        // রিয়াল-টাইম ঘড়ির ফাংশন
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+
+            // ১২ ঘণ্টার ফরম্যাট
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            
+            // সংখ্যা ১ ডিজিটের হলে সামনে ০ বসানো
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
+            document.getElementById('liveClock').textContent = timeString;
+        }
+
+        // প্রতি সেকেন্ডে ঘড়ি আপডেট হবে
+        setInterval(updateClock, 1000);
+        
+        // পেজ লোড হওয়ার সাথে সাথেই ঘড়ি চালু হবে
+        updateClock();
+    </script>
+</body>
+</html>
